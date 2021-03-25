@@ -1,3 +1,4 @@
+```
 SELECT
 	block_trx.trx_mysql_thread_id AS 已经持有锁的sessionID,
 	request_trx.trx_mysql_thread_id AS 正在申请锁的sessionID,
@@ -14,3 +15,4 @@ FROM
 	INNER JOIN information_schema.innodb_trx AS block_trx ON waits.blocking_trx_id = block_trx.trx_id
 	INNER JOIN information_schema.innodb_trx AS request_trx ON waits.requesting_trx_id = request_trx.trx_id
 	INNER JOIN information_schema.innodb_locks AS locks ON waits.requested_lock_id = locks.lock_id;
+```
